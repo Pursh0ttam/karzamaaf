@@ -105,6 +105,7 @@
                 name="name" 
                 [(ngModel)]="formData.name" 
                 required 
+                maxlength="100"
                 placeholder="Enter your full name">
             </div>
             
@@ -116,6 +117,8 @@
                 name="phone" 
                 [(ngModel)]="formData.phone" 
                 required 
+                maxlength="20"
+                pattern="^\+?[0-9\s()-]{7,20}$"
                 placeholder="Enter your phone number">
             </div>
             
@@ -128,6 +131,7 @@
                 [(ngModel)]="formData.email" 
                 required 
                 email 
+                maxlength="254"
                 placeholder="Enter your email address">
             </div>
             
@@ -138,6 +142,7 @@
                 id="city"
                 name="city" 
                 [(ngModel)]="formData.city" 
+                maxlength="100"
                 placeholder="Enter your city">
             </div>
             
@@ -174,6 +179,7 @@
                 id="message"
                 [(ngModel)]="formData.message" 
                 rows="4" 
+                maxlength="3000"
                 placeholder="Please describe your legal situation in detail..."></textarea>
             </div>
           </div>
@@ -181,10 +187,10 @@
           <div class="form-submit">
             <button 
               type="submit" 
-              [disabled]="!contactForm.form.valid" 
+              [disabled]="!contactForm.form.valid || isSubmitting" 
               class="submit-btn">
-              <mat-icon>send</mat-icon>
-              Get Free Legal Consultation
+              <mat-icon>{{ isSubmitting ? 'hourglass_top' : 'send' }}</mat-icon>
+              {{ isSubmitting ? 'Submitting...' : 'Get Free Legal Consultation' }}
             </button>
             
             <p class="form-disclaimer">
